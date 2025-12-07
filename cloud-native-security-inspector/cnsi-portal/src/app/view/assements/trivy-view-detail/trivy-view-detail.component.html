@@ -1,0 +1,88 @@
+<div class="card detail-bg">
+  <clr-accordion clrAccordionMultiPanel="true" >
+    <!-- && detailInfo.Class === 'config' -->
+    <clr-accordion-panel [clrAccordionPanelOpen]='true' [hidden]="!(detailInfo)">
+      <clr-accordion-title>{{'Trivy_view.misconfigurations'|translate}}</clr-accordion-title>
+      <clr-accordion-content [clrIfExpanded]="accordionPanel">
+        <!-- <div class="echarts-loading" *ngIf="echartsLoading">
+          <span class="spinner spinner-lg">
+            Loading...
+          </span>
+        </div> -->
+        <!-- <div id="misconfigurations-bar" style="width: 1200px;height:400px; overflow: hidden;"> </div> -->
+
+        <clr-datagrid class="report-datagrid" *ngIf="detailInfo && detailInfo.Vulnerabilities">
+          <clr-dg-column [clrDgField]="'VulnerabilityID'">{{'Trivy_view.VulnerabilityID' | translate}}</clr-dg-column>
+          <clr-dg-column [clrDgField]="'Title'">{{'CommonlyUse.title'|translate}}</clr-dg-column>
+          <clr-dg-column [clrDgSortBy]="'FixedVersion'">{{'Trivy_view.fixedVersion' | translate}}</clr-dg-column>
+          <clr-dg-column [clrDgSortBy]="'InstalledVersion'">{{'Trivy_view.installedVersion' | translate}}</clr-dg-column>
+          <clr-dg-column [clrDgSortBy]="'Severity'">{{'Trivy_view.severity'|translate}}</clr-dg-column>
+          <clr-dg-column [clrDgField]="'name'">{{'CommonlyUse.description'|translate}}</clr-dg-column>
+          <clr-dg-column [clrDgField]="'PrimaryURL'">{{'Trivy_view.primaryURL' | translate}}</clr-dg-column>
+          <clr-dg-column >{{'Trivy_view.references' | translate}}</clr-dg-column>
+
+          <clr-dg-row *clrDgItems="let detail of detailInfo.Vulnerabilities" [clrDgItem]="detail">
+            <clr-dg-cell>{{detail.VulnerabilityID}}
+             </clr-dg-cell>
+            <clr-dg-cell>{{detail.Title}}</clr-dg-cell>
+            <clr-dg-cell>{{detail.FixedVersion}}</clr-dg-cell>
+            <clr-dg-cell>{{detail.InstalledVersion}}</clr-dg-cell>
+            <clr-dg-cell>{{detail.Severity}}</clr-dg-cell>
+            <clr-dg-cell>{{detail.Description}}</clr-dg-cell>
+            <clr-dg-cell>{{detail.PrimaryURL}}</clr-dg-cell>
+            <clr-dg-cell>
+              <ol>
+                <li *ngFor="let item of detail.References">
+                  {{item}}
+                </li>
+              </ol>
+            </clr-dg-cell>
+          </clr-dg-row>
+
+          <clr-dg-footer>
+            <clr-dg-pagination #pagination [clrDgPageSize]="10">
+                <clr-dg-page-size [clrPageSizeOptions]="[10,20,50,100]">item per page</clr-dg-page-size>
+                {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
+                of {{pagination.totalItems}} items
+            </clr-dg-pagination>
+        </clr-dg-footer>
+        </clr-datagrid>
+      </clr-accordion-content>
+    </clr-accordion-panel>
+<!-- 
+    <clr-accordion-panel [clrAccordionPanelOpen]='true' *ngIf="detailList.length > 0">
+      <clr-accordion-title>{{'CommonlyUse.details' | translate}}</clr-accordion-title>
+      <clr-accordion-content *clrIfExpanded>
+        <clr-datagrid class="datagrid">
+          <clr-dg-column [clrDgField]="'score'">score</clr-dg-column>
+          <clr-dg-column [clrDgField]="'scale'">scale</clr-dg-column>
+          <clr-dg-column [clrDgField]="'vuln.package'">package</clr-dg-column>
+          <clr-dg-column [clrDgField]="'vuln.version'">{{'CommonlyUse.version'|translate}}</clr-dg-column>
+          <clr-dg-column [clrDgField]="'vuln.fix_version'">{{'CommonlyUse.fix_version'|translate}}</clr-dg-column>
+          <clr-dg-column [clrDgField]="'reason'">{{'Kube_bench_list.reason'|translate}}</clr-dg-column>
+          <clr-dg-column >{{'CommonlyUse.description'|translate}}</clr-dg-column>
+
+          <clr-dg-row *clrDgItems="let detail of detailList" [clrDgItem]="detail">
+            <clr-dg-cell>{{detail.score}}</clr-dg-cell>
+            <clr-dg-cell>{{detail.scale}}</clr-dg-cell>
+            <clr-dg-cell>{{detail.vuln.package}}</clr-dg-cell>
+            <clr-dg-cell>{{detail.vuln.version}}</clr-dg-cell>
+            <clr-dg-cell>{{detail.vuln.fix_version}}</clr-dg-cell>
+            <clr-dg-cell>{{detail.reason}}</clr-dg-cell>
+
+            <clr-dg-cell>{{detail.vuln.description}}</clr-dg-cell>
+          </clr-dg-row>
+
+          <clr-dg-footer>
+            <clr-dg-pagination #pagination [clrDgPageSize]="10">
+                <clr-dg-page-size [clrPageSizeOptions]="[10,20,50,100]">item per page</clr-dg-page-size>
+                {{pagination.firstItem + 1}} - {{pagination.lastItem + 1}}
+                of {{pagination.totalItems}} items
+            </clr-dg-pagination>
+        </clr-dg-footer>
+        </clr-datagrid>
+
+      </clr-accordion-content>
+      </clr-accordion-panel> -->
+  </clr-accordion>
+</div>

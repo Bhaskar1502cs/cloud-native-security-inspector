@@ -1,0 +1,37 @@
+# Ignore everything in this directory
+# Compiled Object files, Static and Dynamic libs (Shared Objects)
+*.o
+*.a
+*.so
+
+*.exe
+*.test
+*.prof
+*.out
+
+.vs
+.idea
+.vscode
+
+.envrc
+.DS_Store
+
+# tar balls
+
+*.tar.gz
+
+# Except this file
+!.gitignore
+
+# The output of the test coverage
+*.out
+
+#portal 
+dist/
+node_modules/
+coverage/
+.angular/
+bin/
+vendor/
+package-lock.json
+yarn.lock

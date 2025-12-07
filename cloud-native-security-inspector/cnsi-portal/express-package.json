@@ -1,0 +1,23 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "description": "",
+  "main": "./node-server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "connect-history-api-fallback": "^1.6.0",
+    "ejs": "^3.1.6",
+    "express": "^4.17.2",
+    "express-rate-limit": "^6.7.0",
+    "http-proxy-middleware": "^2.0.6",
+    "https": "^1.0.0",
+    "request": "^2.88.2",
+    "supervisor": "^0.12.0",
+    "@opensearch-project/opensearch": "^2.1.0",
+    "@elastic/elasticsearch": "^8.5.0"
+  }
+}
