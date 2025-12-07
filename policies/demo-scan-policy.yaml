@@ -1,0 +1,19 @@
+apiVersion: cnsi.vmware.com/v1
+kind: InspectionPolicy
+metadata:
+  name: demo-scan-policy
+spec:
+  schedule: "*/5 * * * *"
+  namespaceSelector:
+    matchNames:
+      - demo-security
+  scanners:
+    image:
+      enabled: true
+    kubebench:
+      enabled: true
+    risk:
+      enabled: true
+  consumers:
+    opensearch:
+      endpoint: http://opensearch-cluster-master.opensearch:9200
